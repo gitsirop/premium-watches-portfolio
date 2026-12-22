@@ -1,0 +1,9 @@
+/* Shown only when JavaScript is disabled: the six slides become a plain readable page. */
+html.is-loading{overflow:auto}
+.scrim{display:none!important}
+#preloader,#stage,.callouts,.progress,.bg,.watch-aura,.watch-hit,.nav,.nogl{display:none}
+.track{height:auto;padding-top:96px}
+.slide,.slide.r{position:relative;min-height:70svh;justify-content:flex-start;pointer-events:auto}
+.copy{max-width:36rem}
+.top{position:absolute}
+footer{position:static}
