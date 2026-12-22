@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- 2026 Portfolio demo. -->
+<html lang="ru" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Механические часы — 3D-презентация</title>
+<meta name="description" content="Демонстрационный проект для портфолио: интерактивная 3D-презентация часов с управлением прокруткой.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#515350">
+<meta name="copyright" content="© 2026 Независимый демонстрационный проект для портфолио.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&family=Raleway:wght@400&display=swap">
+<link rel="preload" href="assets/fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-600-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<noscript><link rel="stylesheet" href="css/noscript.css"></noscript>
+<script src="js/app.min.js" defer></script>
+</head>
+<body>
+<!-- Ссылка для перехода сразу к основному содержимому с клавиатуры. -->
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<!-- Экран загрузки: логотип, название проекта и индикатор подготовки ресурсов. -->
+<div id="preloader" role="status" aria-live="polite">
+  <div class="pl-in">
+    <p class="wordmark">PREMIUM WATCHES</p>
+    <p class="pl-sub">МЕХАНИЧЕСКИЕ ЧАСЫ</p>
+    <div class="pl-track"><span id="pl-bar"></span></div>
+    <p class="pl-pct"><span id="pl-pct">0</span>%</p>
+  </div>
+</div>
+
+<!-- Фоновый градиент и прозрачный canvas, на котором отображается 3D-модель. -->
+<div class="bg" aria-hidden="true"></div>
+<div id="watch-aura" class="watch-aura" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="watch-hit" class="watch-hit" aria-hidden="true"></div>
+
+<!-- Шапка сайта: логотип, навигация по сценам и счётчик текущего слайда. -->
+<header class="top">
+  <button class="logo" type="button" data-go="0" aria-label="К первому слайду">PREMIUM WATCHES</button>
+  <nav class="nav" aria-label="Слайды">
+    <button type="button" data-go="0">Обещание</button>
+    <button type="button" data-go="1">Мастерство</button>
+    <button type="button" data-go="2">Конструкция</button>
+    <button type="button" data-go="3">Задняя крышка</button>
+    <button type="button" data-go="4">Надёжность</button>
+    <button type="button" data-go="5">Наследие</button>
+  </nav>
+  <p class="count" aria-live="polite" aria-atomic="true"><span id="cur">01</span> / 06</p>
+</header>
+<!-- Полоса показывает общий прогресс прокрутки презентации. -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+<!-- Полупрозрачная подложка помогает сохранить контраст текста на узких экранах. -->
+<div class="scrim" aria-hidden="true"></div>
+
+<!-- Основная область презентации: шесть текстовых сцен, синхронизированных с 3D-моделью. -->
+<main id="main" class="track">
+  <!-- Сцена 1: вступление и особенности корпуса. -->
+  <section class="slide" aria-labelledby="h1">
+    <div class="copy">
+      <h2 id="h1">Верность обещанию — на всю жизнь</h2>
+      <p>Корпус и уплотнения помогают защищать механизм от повседневных воздействий. Сдержанные пропорции, лаконичный циферблат и точная обработка деталей формируют цельный образ механических часов.</p>
+    </div>
+  </section>
+  <!-- Сцена 2: производство и подход к созданию деталей. -->
+  <section class="slide r" aria-labelledby="h2x">
+    <div class="copy">
+      <h2 id="h2x">Всё создаётся под одной крышей</h2>
+      <p>В основе проекта — сочетание металлического корпуса, многосоставного браслета и механического калибра. Формы и отделка деталей согласованы между собой, чтобы сохранить цельность и баланс конструкции.</p>
+    </div>
+  </section>
+  <!-- Сцена 3: конструкция часов и анимация разборки компонентов. -->
+  <section class="slide" aria-labelledby="h3">
+    <div class="copy">
+      <h2 id="h3">Каждая деталь на своём месте</h2>
+      <p>Сотни компонентов — от сапфирового стекла до ротора — собираются и проверяются вручную. Продолжайте прокрутку, чтобы увидеть, как часы обретают целостность.</p>
+    </div>
+  </section>
+  <!-- Сцена 4: задняя крышка и внутренний механизм. -->
+  <section class="slide r" aria-labelledby="h4">
+    <div class="copy">
+      <h2 id="h4">Надёжность до последнего винта</h2>
+      <p>Завинчивающаяся задняя крышка завершает конструкцию корпуса. Внутри показан автоматический ротор — элемент, иллюстрирующий принцип механического автоподзавода.</p>
+    </div>
+  </section>
+  <!-- Сцена 5: точность, материалы и испытания. -->
+  <section class="slide" aria-labelledby="h5">
+    <div class="copy">
+      <h2 id="h5">Точность, подтверждённая испытаниями</h2>
+      <p>После установки в корпус каждый механизм проходит строгую проверку точности. Нержавеющая сталь устойчива к коррозии и надолго сохраняет безупречный вид.</p>
+    </div>
+  </section>
+  <!-- Сцена 6: заключение и переход к официальной коллекции. -->
+  <section class="slide r" aria-labelledby="h6">
+    <div class="copy">
+      <h2 id="h6">Созданы, чтобы жить поколениями</h2>
+      <p>Часы сопровождают владельца каждый день и передаются по наследству. Они сохраняют свою ценность и становятся частью личной истории. Познакомьтесь с этой моделью поближе.</p>
+      <a class="btn" href="#main" data-go="0">К началу <svg class="link-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11 5m-5.5 0H11v5.5"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<!-- Контейнер подписей, которые JavaScript привязывает к деталям раскрытой модели. -->
+<div class="callouts" aria-hidden="true"></div>
+<p class="nogl" role="status">Для интерактивной 3D-сцены требуется WebGL 2. Сейчас отображается текстовая версия презентации.</p>
+
+<!-- Нижняя панель: слоган, внешняя ссылка и юридическое примечание проекта. -->
+<footer>
+  <p class="statement">Создано с мастерством. На поколения.</p>
+  <a class="official" href="#main" data-go="0">О проекте <svg class="link-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11 5m-5.5 0H11v5.5"/></svg></a>
+  <p class="legal">Независимый демонстрационный проект для портфолио. Без файлов cookie и отслеживания.</p>
+</footer>
+</body>
+</html>
