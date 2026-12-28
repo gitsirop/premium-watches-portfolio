@@ -5,21 +5,37 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Механические часы — 3D-презентация</title>
-<meta name="description" content="Демонстрационный проект для портфолио: интерактивная 3D-презентация часов с управлением прокруткой.">
+<title>Premium Watches — 3D-презентация механических часов</title>
+<meta name="description" content="Концептуальная 3D-презентация механических часов на Three.js: процедурная модель, интерактивная разборка и шесть сцен с управлением прокруткой.">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="author" content="Premium Watches — независимый концептуальный проект">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#515350">
 <meta name="copyright" content="© 2026 Независимый демонстрационный проект для портфолио.">
+<link rel="canonical" href="https://gitsirop.github.io/premium-watches-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Premium Watches">
+<meta property="og:title" content="Premium Watches — интерактивная 3D-презентация">
+<meta property="og:description" content="Концептуальная презентация механических часов с процедурной 3D-моделью, анимацией разборки и шестью интерактивными сценами.">
+<meta property="og:url" content="https://gitsirop.github.io/premium-watches-portfolio/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Premium Watches — интерактивная 3D-презентация">
+<meta name="twitter:description" content="Концептуальная 3D-презентация механических часов на Three.js.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&family=Raleway:wght@400&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&family=Raleway:wght@400&display=swap" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-600-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<noscript><link rel="stylesheet" href="css/noscript.css"></noscript>
-<script src="js/app.min.js" defer></script>
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&family=Raleway:wght@400&display=swap">
+  <link rel="stylesheet" href="css/noscript.css">
+</noscript>
+<script src="js/font-loader.js" defer></script>
+<script src="js/app.min.js" defer fetchpriority="low"></script>
 </head>
 <body>
 <!-- Ссылка для перехода сразу к основному содержимому с клавиатуры. -->
@@ -61,6 +77,7 @@
 
 <!-- Основная область презентации: шесть текстовых сцен, синхронизированных с 3D-моделью. -->
 <main id="main" class="track">
+  <h1 class="sr-only">Premium Watches — интерактивная 3D-презентация механических часов</h1>
   <!-- Сцена 1: вступление и особенности корпуса. -->
   <section class="slide" aria-labelledby="h1">
     <div class="copy">

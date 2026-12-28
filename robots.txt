@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+# The page-level noindex directive in index.html keeps this portfolio demo
+# out of search results while allowing crawlers to read that directive.
